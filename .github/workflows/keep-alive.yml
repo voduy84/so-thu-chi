@@ -10,4 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Supabase REST API
-        run: curl -f -s -o /dev/null "https://pqlecysxmxlkyrbtndxu.supabase.co/rest/v1/" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
+        run: |
+          curl -f -s -o /dev/null "https://pqlecysxmxlkyrbtndxu.supabase.co/rest/v1/" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
