@@ -11,4 +11,7 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
-          curl -f -s -o /dev/null "https://pqlecysxmxlkyrbtndxu.supabase.co/rest/v1/" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
+          STATUS=$(curl -s -o /tmp/res.txt -w "%{http_code}" "https://pqlecysxmxlkyrbtndxu.supabase.co/rest/v1/" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}")
+          echo "HTTP Status: $STATUS"
+          cat /tmp/res.txt
+          if [ "$STATUS" -ge 500 ] || [ "$STATUS" -eq 401 ] || [ "$STATUS" -eq 403 ]; then exit 1; fi
